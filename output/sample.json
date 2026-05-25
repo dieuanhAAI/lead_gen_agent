@@ -1,0 +1,19 @@
+[
+  {
+    "Company name": "Test Co",
+    "Website": "https://test.co",
+    "Linkedin Company URL": "https://www.linkedin.com/company/test",
+    "Company Headquater": "Singapore",
+    "Region": "APAC",
+    "Company size": "51-200",
+    "Industry": "SaaS",
+    "Funding round": "Seed",
+    "Funding amount": "$5M",
+    "Funding date": "2026-01-10",
+    "Company description": "Test company for export validation.",
+    "Use of funds": "Product development",
+    "Source url (for funding info)": "https://example.com/article",
+    "Hiring": "4 open roles (3 remote-friendly); careers: https://test.co/jobs; LinkedIn jobs: https://www.linkedin.com/company/test/jobs; e.g. Senior Backend Engineer, Product Manager",
+    "Have tech people in popular tech hub?": "Likely — Vietnam (Ho Chi Minh City): 3 LinkedIn engineering profiles; 1 job post Vietnam-remote"
+  }
+]
