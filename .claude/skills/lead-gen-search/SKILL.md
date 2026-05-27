@@ -64,6 +64,7 @@ Lead gen progress:
 - [ ] 3. Filter (icp, window, hq, source url)
 - [ ] 4. Enrich columns 6, 14, 15 (sub-skills + LinkedIn)
 - [ ] 5. Build output/leads_data.json
+- [ ] 5.5. Validate URLs (website, LinkedIn, source)
 - [ ] 6. Export Excel + report
 ```
 
@@ -105,6 +106,26 @@ Enrichment does **not** drop rows for weak hiring or hub signals unless `$extra-
 
 Per [excel-schema.md](excel-schema.md) → `output/leads_data.json`.
 
+### Step 5.5 — Validate URLs
+
+Run the URL validator on `output/leads_data.json` before export. This checks every
+non-blank URL in three columns per row and enforces data integrity:
+
+| Column | Failure action |
+|--------|---------------|
+| `Website` | Clear the field; keep the row; log a warning |
+| `Linkedin Company URL` | Clear the field; keep the row; log a warning |
+| `Source url (for funding info)` | **Drop the row** (required field) |
+
+```powershell
+python "${CLAUDE_SKILL_DIR}/scripts/validate_urls.py" output/leads_data.json
+```
+
+- The script overwrites `output/leads_data.json` in place with only the passing rows.
+- Exit code `0` → all source URLs valid, proceed to Step 6.
+- Exit code `1` → some rows were dropped; report which companies were removed and why before proceeding.
+- Exit code `2` → usage / file error; stop and fix the issue.
+
 ### Step 6 — Export Excel (last)
 
 ```powershell
@@ -134,4 +155,5 @@ python "${CLAUDE_SKILL_DIR}/scripts/export_excel.py" output/leads_data.json "out
 | `references/tech-hubs.md` | Hub geography |
 | `subskills/*/SKILL.md` | Size, hiring, hub research |
 | `excel-schema.md` | 15 columns |
+| `scripts/validate_urls.py` | URL health check (step 5.5) |
 | `scripts/export_excel.py` | JSON → xlsx |
